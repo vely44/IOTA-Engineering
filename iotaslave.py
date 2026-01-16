@@ -14,7 +14,7 @@ def main():
 
     lines_sum = lines_sum+1
 
-    print lines_sum
+    print(lines_sum)
 
 
 if __name__ == '__main__':

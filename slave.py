@@ -12,7 +12,7 @@ def main():
 
     lines_sum = np.sum(np_lines)
 
-    print lines_sum
+    print(lines_sum)
 
 
 if __name__ == '__main__':

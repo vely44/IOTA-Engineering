@@ -10,9 +10,10 @@ import json
 import pprint
 
 import sys
-reload(sys)
-#sys.setdefaultencoding('utf-8')
+# Note: reload(sys) and setdefaultencoding are not needed in Python 3
+# Python 3 uses UTF-8 by default
 
+# TODO: This uses deprecated IOTA 1.0 network. Needs migration to IOTA 2.0
 api = Iota('https://nodes.devnet.iota.org:443') 
 #address = 'TEMPERAHKXQCVPPVVIPIJGLUTLTKFHYGMBBLOXJFYGSARLOTYFFSDZNYCOBOCNPGRMJWZCQBNOROUCE9G'
 address = 'KISAS9HAN999LLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLDHELLOWORLQD'

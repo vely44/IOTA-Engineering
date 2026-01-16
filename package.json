@@ -2,7 +2,6 @@
   "name": "iota-engineering",
   "version": "2.0.0",
   "description": "IOTA Engineering - IoT Integration Toolkit",
-  "type": "module",
   "main": "master.js",
   "scripts": {
     "start": "node master.js",

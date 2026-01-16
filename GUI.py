@@ -1,52 +1,64 @@
 
-import Tkinter
-import tkMessageBox
+import tkinter as tk
+from tkinter import messagebox
 import os
 import paho.mqtt.client as paho
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
+
+# MQTT Configuration from environment or defaults
+MQTT_BROKER = os.getenv('MQTT_BROKER', 'broker.hivemq.com')
+MQTT_TOPIC = os.getenv('MQTT_TOPIC', 'ESEiot/1819sep')
+
 #################
 def function1():
-    tkMessageBox.showinfo("Info","Roomba")
-    client.publish("ESEiot/1819sep","function1")
+    messagebox.showinfo("Info", "Roomba - Function 1")
+    client.publish(MQTT_TOPIC, "function1")
+
 def function2():
-    tkMessageBox.showinfo("Info","Roomba")
-    client.publish("ESEiot/1819sep","function2")
+    messagebox.showinfo("Info", "Roomba - Function 2")
+    client.publish(MQTT_TOPIC, "function2")
+
 def function3():
-    tkMessageBox.showinfo("Info","Roomba")
-    client.publish("ESEiot/1819sep","function3")
+    messagebox.showinfo("Info", "Roomba - Function 3")
+    client.publish(MQTT_TOPIC, "function3")
+
 def function4():
-    tkMessageBox.showinfo("Info","Roomba")
-    client.publish("ESEiot/1819sep","function4")
+    messagebox.showinfo("Info", "Roomba - Function 4")
+    client.publish(MQTT_TOPIC, "function4")
 
 
-
+# MQTT Client setup
 client = paho.Client()
-client.connect("broker.hivemq.com")
+client.connect(MQTT_BROKER)
 
-root = Tkinter.Tk()
-topframe = Tkinter.Frame(root)
+# GUI Setup
+root = tk.Tk()
+topframe = tk.Frame(root)
 topframe.pack()
-bottomframe = Tkinter.Frame(root)
+bottomframe = tk.Frame(root)
 bottomframe.pack()
-lastframe=Tkinter.Frame(root)
+lastframe = tk.Frame(root)
 lastframe.pack()
 root.title('Roomba Control')
-#topframe.title('Roomba Check')
 
-#strvar = "None"
+# Buttons
+button1 = tk.Button(topframe, text="Button1", command=function1)
+button2 = tk.Button(topframe, text="Button2", command=function2)
+button3 = tk.Button(topframe, text="Button3", command=function3)
+button4 = tk.Button(topframe, text="Button4", command=function4)
 
-button1 = Tkinter.Button(topframe, text = "Button1", command = function1)
-button2 = Tkinter.Button(topframe, text = "Button2", command = function2)
-button3 = Tkinter.Button(topframe, text = "Button3", command = function3)
-button4 = Tkinter.Button(topframe, text = "Button4", command = function4)
+button5 = tk.Button(lastframe, text="Confirm", command=function4)
+button6 = tk.Button(lastframe, text="Confirm", command=function4)
 
-button5 = Tkinter.Button(lastframe, text = "Confirm", command = function4)
-button6 = Tkinter.Button(lastframe, text = "Confirm", command = function4)
-
-Tkinter.Label(bottomframe, text='Data1').grid(row=0) 
-Tkinter.Label(bottomframe, text='Data2').grid(row=1) 
-e1 = Tkinter.Entry(bottomframe) 
-e2 = Tkinter.Entry(bottomframe) 
-e1.grid(row=0, column=1) 
+# Entry fields
+tk.Label(bottomframe, text='Data1').grid(row=0)
+tk.Label(bottomframe, text='Data2').grid(row=1)
+e1 = tk.Entry(bottomframe)
+e2 = tk.Entry(bottomframe)
+e1.grid(row=0, column=1)
 e2.grid(row=1, column=1) 
 
 button1.pack()
