@@ -1,0 +1,33 @@
+{
+  "name": "iota-engineering",
+  "version": "2.0.0",
+  "description": "IOTA Engineering - IoT Integration Toolkit",
+  "type": "module",
+  "main": "master.js",
+  "scripts": {
+    "start": "node master.js",
+    "start:iota": "node iotamaster.js"
+  },
+  "keywords": [
+    "iota",
+    "iot",
+    "mqtt",
+    "tangle",
+    "blockchain"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.55.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "comments": {
+    "iota-note": "The old @iota/core package is deprecated. For IOTA 2.0, use @iota/sdk-wasm or the REST API directly. See MODERNIZATION.md for details."
+  }
+}
